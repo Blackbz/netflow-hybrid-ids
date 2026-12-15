@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Attack Classifications</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+    
+
+</head>
+<style>
+        body {
+        background-image: url('https://static.vecteezy.com/system/resources/thumbnails/007/517/772/small_2x/virus-protection-cyber-attack-block-cyber-security-and-information-privacy-concept-photo.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+}
+
+.container {
+    max-width: 950px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
+    margin: 50px auto;
+}
+
+h1 {
+    color: #2e7d32;
+    font-size: 38px;
+    text-align: center;
+    margin-bottom: 30px;
+    letter-spacing: 0.5px;
+}
+
+h2 {
+    color: #388e3c;
+    font-size: 26px;
+    margin-top: 30px;
+    margin-bottom: 18px;
+}
+
+p {
+    color: #555;
+    line-height: 1.9;
+    font-size: 17px;
+    text-align: justify;
+    margin-bottom: 20px;
+}
+
+.section {
+    margin-bottom: 35px;
+}
+
+ul {
+    color: #333;
+    padding-left: 25px;
+}
+
+ul li {
+    margin: 12px 0;
+    font-size: 17px;
+    position: relative;
+    padding-left: 30px;
+    list-style: none;
+}
+
+ul li::before {
+    content: "✔";
+    position: absolute;
+    left: 0;
+    color: #43a047;
+    font-size: 16px;
+    top: 0;
+}
+
+.highlight {
+    background: linear-gradient(135deg, #e8f5e9, #e0f2f1);
+    padding: 22px;
+    margin-bottom: 30px;
+    border-radius: 14px;
+    color: #2e7d32;
+    font-size: 17px;
+    font-weight: 500;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    p, ul li {
+        font-size: 16px;
+    }
+}
+.btn-primary {
+    background-color: #4e73df;
+    border: none;
+    color: #ffffff;
+    padding: 14px 28px;
+    font-size: 18px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(78, 115, 223, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+    background-color: #2e59d9;
+    box-shadow: 0 6px 12px rgba(46, 89, 217, 0.4);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.btn-primary:focus, 
+.btn-primary:active {
+    background-color: #2e59d9;
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.5);
+}
+
+</style>
+<body>
+    <div class="container">
+        <a href="{% url 'users-home' %}" class="btn btn-primary btn-lg mb-3">Home</a>
+        <h1>Network Attack Classifications</h1>
+
+        {% if predict == 'Botnet' %}
+        <div class="container">
+            <h1>Botnet Attack</h1>
+        
+            <div class="section">
+                <h2>What is a Botnet Attack?</h2>
+                <p>A <strong>Botnet</strong> is a network of compromised computers or connected devices, controlled remotely by a cybercriminal without the owners’ knowledge. Each infected device is called a 'bot' or 'zombie.' These devices are coordinated to perform malicious tasks such as spamming, distributed denial-of-service (DDoS) attacks, credential theft, or data breaches.</p>
+                <p>Botnets often spread through malware infections, phishing emails, malicious downloads, or vulnerabilities in unpatched systems and IoT devices.</p>
+            </div>
+        
+            <div class="section">
+                <h2>Why Do Botnet Attacks Happen?</h2>
+                <ul>
+                    <li>To conduct large-scale Distributed Denial-of-Service (DDoS) attacks</li>
+                    <li>To send spam emails or phishing campaigns using infected systems</li>
+                    <li>To steal confidential data such as credentials and personal information</li>
+                    <li>To mine cryptocurrency secretly using infected devices</li>
+                    <li>To distribute malware or ransomware to other systems</li>
+                </ul>
+            </div>
+        
+            <div class="section">
+                <h2>Common Symptoms of a Botnet Infection</h2>
+                <ul>
+                    <li>Unexpected spikes in outgoing network traffic</li>
+                    <li>Unusual activity on ports or unknown processes running in the background</li>
+                    <li>Devices operating slower than usual or freezing frequently</li>
+                    <li>Increased spam emails sent from your system without consent</li>
+                    <li>Firewall or antivirus alerts about suspicious outbound connections</li>
+                </ul>
+            </div>
+        
+            <div class="section">
+                <h2>Prevention Techniques</h2>
+                <ul>
+                    <li>Install reliable and updated <strong>antivirus and anti-malware software</strong></li>
+                    <li>Use a robust <strong>firewall</strong> to monitor incoming and outgoing traffic</li>
+                    <li>Regularly patch and update operating systems and software</li>
+                    <li>Limit administrative privileges to trusted users only</li>
+                    <li>Avoid downloading software or opening attachments from untrusted sources</li>
+                </ul>
+            </div>
+        
+            <div class="section">
+                <h2>Solutions to Mitigate Botnet Attacks</h2>
+                <ul>
+                    <li>Immediately disconnect infected devices from the network</li>
+                    <li>Run a complete malware scan and remove detected threats</li>
+                    <li>Block malicious IP addresses using firewall rules</li>
+                    <li>Reinstall compromised operating systems if necessary</li>
+                    <li>Educate users about phishing, unsafe browsing, and malware risks</li>
+                </ul>
+            </div>
+        
+            <div class="highlight">
+                <strong>Security Tip:</strong> Regularly monitor your network traffic for abnormal patterns, unexpected spikes, and unusual outbound connections — these are often early signs of a botnet infection.
+            </div>
+        </div>
+        
+
+        {% elif predict == 'DDoS' %}
+        <div class="container">
+            <h1>DDoS Attack</h1>
+        
+            <div class="section">
+                <h2>What is a DDoS Attack?</h2>
+                <p>A <strong>DDoS (Distributed Denial of Service) attack</strong> is a malicious attempt to disrupt the normal traffic of a targeted server, service, or network by overwhelming it with a flood of internet traffic from multiple sources. These attacks exploit multiple compromised systems to generate huge volumes of requests, causing the target server or network to slow down or crash, making it inaccessible to legitimate users.</p>
+            </div>
+        
+            <div class="section">
+                <h2>Why Do DDoS Attacks Happen?</h2>
+                <ul>
+                    <li>To disrupt or shut down business services and websites</li>
+                    <li>As a form of protest or cyber sabotage</li>
+                    <li>For financial extortion or to damage a company’s reputation</li>
+                    <li>To divert attention while other cyberattacks are carried out</li>
+                    <li>To test and exploit security weaknesses within networks</li>
+                </ul>
+            </div>
+        
+            <div class="section">
+                <h2>Common Symptoms of a DDoS Attack</h2>
+                <ul>
+                    <li>Significant slowdown or unresponsiveness of websites and services</li>
+                    <li>Large spikes in incoming network traffic</li>
+                    <li>Service outages or denied access to legitimate users</li>
+                    <li>Multiple connections from numerous IP addresses at once</li>
+                    <li>Unexpected system resource exhaustion (CPU, RAM, bandwidth)</li>
+                </ul>
+            </div>
+        
+            <div class="section">
+                <h2>Prevention Techniques</h2>
+                <ul>
+                    <li>Implement network traffic filtering and rate limiting</li>
+                    <li>Deploy Intrusion Detection and Prevention Systems (IDPS)</li>
+                    <li>Use firewalls configured to identify and block malicious traffic</li>
+                    <li>Monitor NetFlow logs and network behavior for unusual spikes</li>
+                    <li>Adopt cloud-based DDoS protection services</li>
+                </ul>
+            </div>
+        
+            <div class="section">
+                <h2>Solutions to Mitigate DDoS Attacks</h2>
+                <ul>
+                    <li>Quickly identify and block malicious IP addresses</li>
+                    <li>Use load balancers and traffic rerouting to distribute traffic loads</li>
+                    <li>Enable rate limiting to control the number of requests per second</li>
+                    <li>Temporarily disable unnecessary services to reduce server load</li>
+                    <li>Collaborate with your hosting provider or ISP for additional mitigation support</li>
+                </ul>
+            </div>
+        
+            <div class="highlight">
+                <strong>Security Tip:</strong> Always monitor your network for sudden traffic spikes, and establish a DDoS response plan with automated alerts and backup recovery strategies in place.
+            </div>
+        </div>
+        
+
+        {% elif predict == 'Infiltration' %}
+        <div class="container">
+            <h1>Infiltration Attack</h1>
+        
+            <div class="section">
+                <h2>What is an Infiltration Attack?</h2>
+                <p>An <strong>Infiltration attack</strong> occurs when an unauthorized entity successfully gains access to a secure network or system by bypassing its security defenses. This attack can lead to the unauthorized monitoring, theft, or manipulation of sensitive data and system resources.</p>
+                <p>Infiltration is typically executed through compromised credentials, exploiting software vulnerabilities, or bypassing security policies to breach internal systems from outside or within the network perimeter.</p>
+            </div>
+        
+            <div class="section">
+                <h2>Why Do Infiltration Attacks Happen?</h2>
+                <ul>
+                    <li>To gain unauthorized access to sensitive data or internal systems</li>
+                    <li>To disrupt system operations and network services</li>
+                    <li>To steal confidential business or user information</li>
+                    <li>To install malware, backdoors, or control internal devices</li>
+                    <li>To perform espionage or sabotage internal resources</li>
+                </ul>
+            </div>
+        
+            <div class="section">
+                <h2>Common Symptoms of an Infiltration Attack</h2>
+                <ul>
+                    <li>Unexpected changes in network configurations or permissions</li>
+                    <li>Abnormal traffic to unknown external servers</li>
+                    <li>Unusual system slowdowns or frequent crashes</li>
+                    <li>Unauthorized file modifications or access logs</li>
+                    <li>Frequent account lockouts or unusual login activity</li>
+                </ul>
+            </div>
+        
+            <div class="section">
+                <h2>Prevention Techniques</h2>
+                <ul>
+                    <li>Enforce multi-factor authentication (MFA) for all sensitive accounts</li>
+                    <li>Regularly update software, operating systems, and security patches</li>
+                    <li>Use firewalls and intrusion detection/prevention systems (IDPS)</li>
+                    <li>Limit user access privileges based on roles (principle of least privilege)</li>
+                    <li>Conduct regular employee cybersecurity awareness training</li>
+                </ul>
+            </div>
+        
+            <div class="section">
+                <h2>Solutions to Mitigate Infiltration Attacks</h2>
+                <ul>
+                    <li>Immediately isolate and disconnect affected systems from the network</li>
+                    <li>Perform a full security audit to detect and remove unauthorized access points</li>
+                    <li>Reset credentials and security tokens for affected accounts</li>
+                    <li>Analyze NetFlow logs and monitor traffic for hidden backdoors</li>
+                    <li>Restore clean system backups and apply reinforced security policies</li>
+                </ul>
+            </div>
+        
+            <div class="highlight">
+                <strong>Security Tip:</strong> Set up real-time alerts on unauthorized login attempts, privilege escalations, and traffic to unknown IP addresses to quickly detect and respond to infiltration attempts.
+            </div>
+        </div>
+        
+        {% elif predict == 'Malware' %}
+        <div class="container">
+            <h1>Malware Attack in NetFlow Network</h1>
+        
+            <div class="section">
+                <h2>What is a Malware Attack?</h2>
+                <p>Malware (malicious software) refers to any software intentionally designed to cause damage to a computer, server, client, or network. This includes viruses, worms, trojans, ransomware, spyware, adware, and more. In a network environment, malware can spread rapidly through unmonitored traffic flows, leading to data theft, corruption, and system outages.</p>
+            </div>
+        
+            <div class="section">
+                <h2>Why Do Malware Attacks Happen?</h2>
+                <ul>
+                    <li>Weak or outdated security systems</li>
+                    <li>Phishing emails and malicious website links</li>
+                    <li>Unauthorized device connections to the network</li>
+                    <li>Unpatched software vulnerabilities</li>
+                    <li>Downloading files or applications from untrusted sources</li>
+                </ul>
+            </div>
+        
+            <div class="section">
+                <h2>Prevention Techniques</h2>
+                <ul>
+                    <li>Install reliable antivirus and anti-malware software on all devices</li>
+                    <li>Regularly update operating systems and applications</li>
+                    <li>Use strong and unique passwords for network devices</li>
+                    <li>Implement network traffic monitoring tools like NetFlow analytics</li>
+                    <li>Disable autorun features for external devices</li>
+                    <li>Educate users about phishing, email scams, and safe browsing practices</li>
+                </ul>
+            </div>
+        
+            <div class="section">
+                <h2>Solutions to Malware Attacks</h2>
+                <ul>
+                    <li>Isolate infected systems from the network immediately</li>
+                    <li>Run a complete malware scan using trusted security software</li>
+                    <li>Remove or quarantine the detected threats</li>
+                    <li>Restore corrupted files from secure backups</li>
+                    <li>Apply necessary patches and updates to affected systems</li>
+                    <li>Review firewall and access control settings</li>
+                </ul>
+            </div>
+        
+            <div class="highlight">
+                <strong>Security Tip:</strong> Regularly analyze network traffic with NetFlow logs to identify unusual patterns that may indicate malware activities such as rapid connections, unknown destinations, or unusual data transfers.
+            </div>
+        
+            <div class="section">
+                <h2>Additional Protection Measures</h2>
+                <ul>
+                    <li>Implement multi-factor authentication (MFA)</li>
+                    <li>Use network segmentation to limit malware spread</li>
+                    <li>Configure intrusion detection and prevention systems (IDPS)</li>
+                    <li>Encrypt sensitive data in transit and at rest</li>
+                    <li>Limit administrative privileges to essential users only</li>
+                </ul>
+            </div>
+        
+        </div>
+        
+
+        {% elif predict == 'PortScan' %}
+        <div class="container">
+            <h1>PortScan Attack</h1>
+        
+            <div class="section">
+                <h2>What is a PortScan Attack?</h2>
+                <p>A <strong>PortScan attack</strong> is a technique used by attackers to systematically scan a computer or network server for open ports. Ports act like doors or access points on a system. By probing these ports, attackers identify which services are running and which ones might be vulnerable to exploitation.</p>
+                <p>While port scanning itself is commonly used by network administrators for diagnostics, in the hands of attackers it becomes the first stage of identifying potential weaknesses in a system or network.</p>
+            </div>
+        
+            <div class="section">
+                <h2>Why Do PortScan Attacks Happen?</h2>
+                <ul>
+                    <li>To discover open ports and active services on a system</li>
+                    <li>To identify outdated, misconfigured, or vulnerable applications</li>
+                    <li>To map out a network before launching targeted exploits</li>
+                    <li>To bypass firewall or security device restrictions by finding overlooked ports</li>
+                </ul>
+            </div>
+        
+            <div class="section">
+                <h2>Common Symptoms of a PortScan Attack</h2>
+                <ul>
+                    <li>Sudden spikes in network traffic logs</li>
+                    <li>Multiple connection attempts on various ports from a single IP</li>
+                    <li>Detection of unusual traffic patterns in NetFlow logs</li>
+                    <li>Unexpected firewall alerts about blocked port access</li>
+                    <li>Service disruption or latency due to excessive probe requests</li>
+                </ul>
+            </div>
+        
+            <div class="section">
+                <h2>Prevention Techniques</h2>
+                <ul>
+                    <li>Use a <strong>firewall</strong> to block unused or unnecessary ports</li>
+                    <li>Implement <strong>Intrusion Detection and Prevention Systems (IDPS)</strong></li>
+                    <li>Regularly monitor <strong>NetFlow and traffic logs</strong> for suspicious patterns</li>
+                    <li>Disable unnecessary services and close unused ports</li>
+                    <li>Apply strong <strong>access control policies</strong> for sensitive services</li>
+                </ul>
+            </div>
+        
+            <div class="section">
+                <h2>Solutions to Mitigate PortScan Attacks</h2>
+                <ul>
+                    <li>Identify and block the source IP address immediately</li>
+                    <li>Temporarily restrict access from unknown external IP ranges</li>
+                    <li>Harden firewall rules to restrict unnecessary port exposure</li>
+                    <li>Deploy automated traffic anomaly detection solutions</li>
+                    <li>Run regular network security audits and vulnerability assessments</li>
+                </ul>
+            </div>
+        
+            <div class="highlight">
+                <strong>Security Tip:</strong> Constantly monitor your NetFlow logs and implement an alert system to detect and report abnormal port scanning activities in real-time.
+            </div>
+        </div>
+        
+        {% elif predict == 'Normal' %}
+        <div class="container" style="text-align: center; background-color: #e8f5e9; border: 2px solid #4caf50;">
+            <h1 style="color: #2e7d32; font-size: 45px;">✅ Safe Connection</h1>
+            <p style="font-size: 20px; color: #333;"><strong>No Threats.</strong></p>
+            <p style="font-size: 16px; color: #555;">
+                No unexpected threats
+            </p>
+        </div>
+
+        {% endif %} </div> </body>
+</html>

@@ -1,0 +1,168 @@
+{% extends 'users/base.html' %}
+{% block title %} Network Performance Metrics {% endblock title %}
+
+{% block content %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<style>
+    body { background-color: #f4f7f6; font-family: 'Open Sans', sans-serif; }
+    .metrics-container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+    
+    .header-section { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+    .header-section h2 { font-weight: 700; color: #2c3e50; margin: 0; text-transform: uppercase; letter-spacing: 1px; }
+
+    .btn-home {
+        background-color: #4e54c8; color: white; border-radius: 20px; padding: 10px 25px;
+        font-weight: bold; transition: 0.3s; text-decoration: none;
+    }
+    .btn-home:hover { background-color: #3b3f98; color: white; text-decoration: none; box-shadow: 0 4px 10px rgba(78, 84, 200, 0.4); }
+
+    .chart-card {
+        background: white; padding: 30px; border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 30px; height: 100%; transition: transform 0.2s;
+    }
+    .chart-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+
+    .chart-title {
+        text-align: center; color: #495057; font-weight: 600; margin-bottom: 25px; 
+        font-size: 1.2rem; border-bottom: 2px solid #f4f7f6; padding-bottom: 15px;
+    }
+    
+    .canvas-container-line { position: relative; height: 350px; width: 100%; }
+    .canvas-container-pie { position: relative; height: 300px; width: 100%; display: flex; justify-content: center; }
+
+    /* Style pour le tableau historique */
+    .table-history thead { background-color: #f8f9fa; }
+    .badge-status { font-weight: 600; padding: 5px 10px; border-radius: 12px; }
+</style>
+
+<div class="metrics-container">
+    
+    <div class="header-section">
+        <h2><i class="fas fa-tachometer-alt text-success"></i> Network Performance Metrics</h2>
+        <a href="{% url 'users-home' %}" class="btn-home"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    </div>
+
+    <div class="row">
+        <div class="col-12 mb-4">
+            <div class="chart-card">
+                <h4 class="chart-title"><i class="fas fa-wave-square text-primary"></i> Traffic Pulse (Packet Rate over Time)</h4>
+                <p class="text-muted text-center" style="font-size: 13px;">Affiche les 20 dernières captures réseau.</p>
+                <div class="canvas-container-line">
+                    <canvas id="timelineChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-5 mb-4">
+            <div class="chart-card">
+                <h4 class="chart-title"><i class="fas fa-exchange-alt text-warning"></i> Flow Direction</h4>
+                <div class="canvas-container-pie">
+                    <canvas id="flowChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7 mb-4">
+            <div class="chart-card">
+                <h4 class="chart-title"><i class="fas fa-history text-secondary"></i> Recent Scans History</h4>
+                <div class="table-responsive">
+                    <table class="table table-hover table-history" style="font-size: 0.9rem;">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Label</th>
+                                <th>Packets</th>
+                                <th>Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for scan in recent_scans %}
+                            <tr>
+                                <td>{{ scan.created_at|date:"H:i:s" }}</td>
+                                <td>
+                                    {% if scan.label == 'Normal' %}
+                                        <span class="badge badge-success">Normal</span>
+                                    {% else %}
+                                        <span class="badge badge-danger">{{ scan.label }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ scan.Packets_Sent|add:scan.Packets_Received }}</td>
+                                <td>{{ scan.Packet_Rate }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="4" class="text-center">No data available</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-center mt-2">
+                    <a href="{% url 'Air_db' %}" class="btn btn-sm btn-outline-primary">View Full Database</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{ time_labels|json_script:"timeLabels" }}
+{{ packet_rates|json_script:"packetRates" }}
+{{ flow_labels|json_script:"flowLabels" }}
+{{ flow_values|json_script:"flowValues" }}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const timeLabels = JSON.parse(document.getElementById('timeLabels').textContent);
+        const packetRates = JSON.parse(document.getElementById('packetRates').textContent);
+        const flowLabels = JSON.parse(document.getElementById('flowLabels').textContent);
+        const flowValues = JSON.parse(document.getElementById('flowValues').textContent);
+
+        // --- GRAPHIQUE 1 : LIGNE DE TEMPS ---
+        const ctxTimeline = document.getElementById('timelineChart').getContext('2d');
+        new Chart(ctxTimeline, {
+            type: 'line',
+            data: {
+                labels: timeLabels.length > 0 ? timeLabels : ['--:--'],
+                datasets: [{
+                    label: 'Packet Rate (pkt/s)',
+                    data: packetRates.length > 0 ? packetRates : [0],
+                    borderColor: '#4e54c8',
+                    backgroundColor: 'rgba(78, 84, 200, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // --- GRAPHIQUE 2 : PIE CHART ---
+        const ctxFlow = document.getElementById('flowChart').getContext('2d');
+        new Chart(ctxFlow, {
+            type: 'pie',
+            data: {
+                labels: flowLabels,
+                datasets: [{
+                    data: flowValues.length > 0 ? flowValues : [1, 1],
+                    backgroundColor: ['#1abc9c', '#e67e22'],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+    });
+</script>
+{% endblock content %}

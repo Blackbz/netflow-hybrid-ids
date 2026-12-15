@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetFlow Hybrid IDS - Network Data Form</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #d4f5e9 0%, #b8e8d8 100%);
+            margin: 0;
+            padding: 24px 16px;
+            color: #1f2937;
+        }
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 28px 32px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+        }
+        h1 {
+            margin-top: 0;
+            margin-bottom: 18px;
+            font-size: 28px;
+            color: #111827;
+        }
+        .top-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+        .btn-green {
+            background-color: #7cd49c;
+            color: #0f3d22;
+        }
+        .btn-green:hover {
+            background-color: #65c588;
+        }
+        .btn-primary {
+            background-color: #2563eb;
+            color: #ffffff;
+            width: 100%;
+            justify-content: center;
+            padding: 13px;
+            font-size: 16px;
+            margin-top: 14px;
+        }
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+        .nic-box {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+        }
+        .nic-box label {
+            display: block;
+            font-weight: 700;
+            color: #065f46;
+            margin-bottom: 8px;
+        }
+        select, input[type="text"], input[type="number"] {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            background-color: #ffffff;
+            color: #111827;
+        }
+        select:focus, input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        form p {
+            margin-bottom: 14px;
+        }
+        form p label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #374151;
+        }
+        #capture-status {
+            font-size: 14px;
+            font-weight: 600;
+            color: #065f46;
+            margin-bottom: 14px;
+            min-height: 20px;
+        }
+        .status-error {
+            color: #b91c1c !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Network Data Form</h1>
+
+        <div class="top-actions">
+            <a href="{% url 'users-home' %}" class="btn btn-green">&#8962; Home</a>
+            <button type="button" id="load-data-btn" class="btn btn-green">&#8681; Load Data</button>
+        </div>
+
+        <div class="nic-box">
+            <label for="network-interface">&#128225; Select Network Interface (for Real-Time Capture)</label>
+            <select id="network-interface" name="network_interface">
+                <option value="">-- Choose Interface (e.g., Wi-Fi, eth0) --</option>
+                {% for iface in interfaces %}
+                    <option value="{{ iface }}">{{ iface }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div id="capture-status"></div>
+
+        <form id="ids-prediction-form" method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Predict Threat Classification</button>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const loadBtn = document.getElementById("load-data-btn");
+            const ifaceSelect = document.getElementById("network-interface");
+            const statusEl = document.getElementById("capture-status");
+
+            loadBtn.addEventListener("click", function (event) {
+                event.preventDefault();
+
+                const selectedIface = ifaceSelect.value;
+                if (!selectedIface) {
+                    statusEl.textContent = "Please select a network interface (e.g., Wi-Fi or Ethernet) first.";
+                    statusEl.classList.add("status-error");
+                    ifaceSelect.focus();
+                    return;
+                }
+
+                statusEl.classList.remove("status-error");
+                statusEl.textContent = "Capturing live traffic on " + selectedIface + " for 3 seconds...";
+                loadBtn.disabled = true;
+
+                fetch("/get_random_iiot_data/?interface=" + encodeURIComponent(selectedIface))
+                    .then(function (response) {
+                        return response.json();
+                    })
+                    .then(function (data) {
+                        loadBtn.disabled = false;
+
+                        if (data.error) {
+                            statusEl.textContent = "Capture error: " + data.error;
+                            statusEl.classList.add("status-error");
+                            return;
+                        }
+
+                        Object.keys(data).forEach(function (fieldName) {
+                            const fieldEl = document.getElementById("id_" + fieldName);
+                            if (fieldEl) {
+                                fieldEl.value = String(data[fieldName]);
+                            }
+                        });
+
+                        statusEl.textContent = "Capture complete! Review the NetFlow features below, then click Predict.";
+                    })
+                    .catch(function (err) {
+                        loadBtn.disabled = false;
+                        statusEl.textContent = "Network request failed: " + err;
+                        statusEl.classList.add("status-error");
+                    });
+            });
+        });
+    </script>
+</body>
+</html>

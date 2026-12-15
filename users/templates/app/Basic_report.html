@@ -1,0 +1,202 @@
+{% extends 'users/base.html' %}
+{% block title %} Security Analytics Dashboard {% endblock title %}
+
+{% block content %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<style>
+    body { 
+        background-color: #f4f7f6; 
+        font-family: 'Open Sans', sans-serif; 
+    }
+    
+    .dashboard-container {
+        max-width: 1100px; 
+        margin: 40px auto; 
+        padding: 0 20px;
+    }
+    
+    .header-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+    }
+    
+    .header-section h2 {
+        font-weight: 700; 
+        color: #2c3e50;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .btn-home {
+        background-color: #4e54c8;
+        color: white;
+        border-radius: 20px;
+        padding: 10px 25px;
+        font-weight: bold;
+        transition: 0.3s;
+        text-decoration: none;
+    }
+
+    .btn-home:hover {
+        background-color: #3b3f98;
+        color: white;
+        text-decoration: none;
+        box-shadow: 0 4px 10px rgba(78, 84, 200, 0.4);
+    }
+
+    .chart-card {
+        background: white; 
+        padding: 30px; 
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+        margin-bottom: 30px;
+        height: 100%;
+        transition: transform 0.2s;
+    }
+
+    .chart-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1); 
+    }
+
+    .chart-title {
+        text-align: center; 
+        color: #495057; 
+        font-weight: 600; 
+        margin-bottom: 25px; 
+        font-size: 1.2rem;
+        border-bottom: 2px solid #f4f7f6;
+        padding-bottom: 15px;
+    }
+
+    .canvas-container {
+        position: relative;
+        height: 300px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+</style>
+
+<div class="dashboard-container">
+    
+    <div class="header-section">
+        <h2><i class="fas fa-chart-pie text-primary"></i> Security Analytics Dashboard</h2>
+        <a href="{% url 'users-home' %}" class="btn-home">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            <div class="chart-card">
+                <h4 class="chart-title"><i class="fas fa-shield-virus text-danger"></i> Threat Classification Overview</h4>
+                <div class="canvas-container">
+                    <canvas id="attackChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="chart-card">
+                <h4 class="chart-title"><i class="fas fa-network-wired text-info"></i> Network Protocol Distribution</h4>
+                <div class="canvas-container">
+                    <canvas id="protocolChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{ noms_attaques|json_script:"nomsAttaques" }}
+{{ valeurs_attaques|json_script:"valeursAttaques" }}
+{{ noms_protocoles|json_script:"nomsProtocoles" }}
+{{ valeurs_protocoles|json_script:"valeursProtocoles" }}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // 1. Récupération des données injectées par Python
+        const attackNames = JSON.parse(document.getElementById('nomsAttaques').textContent);
+        const attackValues = JSON.parse(document.getElementById('valeursAttaques').textContent);
+        const protocolNames = JSON.parse(document.getElementById('nomsProtocoles').textContent);
+        const protocolValues = JSON.parse(document.getElementById('valeursProtocoles').textContent);
+
+        // Si la base est vide, on met des données par défaut pour ne pas avoir une page blanche
+        const finalAttackNames = attackNames.length > 0 ? attackNames : ['No Data'];
+        const finalAttackValues = attackValues.length > 0 ? attackValues : [1];
+        
+        // --- GRAPHIQUE 1 : THE DOUGHNUT CHART (Attaques) ---
+        const ctxAttack = document.getElementById('attackChart').getContext('2d');
+        
+        // Logique de couleurs : Vert pour Normal, Rouge/Orange/Violet pour les attaques
+        const attackColors = finalAttackNames.map(name => {
+            if (name === 'Normal') return '#2ecc71'; // Vert
+            if (name === 'DDoS') return '#e74c3c'; // Rouge
+            if (name === 'Botnet') return '#8e44ad'; // Violet
+            if (name === 'PortScan') return '#f39c12'; // Orange
+            if (name === 'Infiltration') return '#34495e'; // Gris foncé
+            if (name === 'Malware') return '#c0392b'; // Rouge foncé
+            return '#bdc3c7'; // Gris par défaut
+        });
+
+        new Chart(ctxAttack, {
+            type: 'doughnut',
+            data: {
+                labels: finalAttackNames,
+                datasets: [{
+                    data: finalAttackValues,
+                    backgroundColor: attackColors,
+                    borderWidth: 2,
+                    hoverOffset: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { 
+                    legend: { position: 'right', labels: { font: { size: 13 } } } 
+                },
+                cutout: '65%' // Rend l'anneau plus fin et moderne
+            }
+        });
+
+        // --- GRAPHIQUE 2 : THE BAR CHART (Protocoles) ---
+        const ctxProtocol = document.getElementById('protocolChart').getContext('2d');
+        new Chart(ctxProtocol, {
+            type: 'bar',
+            data: {
+                labels: protocolNames.length > 0 ? protocolNames : ['TCP', 'UDP', 'ICMP'],
+                datasets: [{
+                    label: 'Number of flows',
+                    data: protocolValues.length > 0 ? protocolValues : [0, 0, 0],
+                    backgroundColor: ['#3498db', '#9b59b6', '#f1c40f'], // Bleu, Violet, Jaune
+                    borderRadius: 6, // Arrondit le haut des barres
+                    barPercentage: 0.6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { 
+                    y: { 
+                        beginAtZero: true,
+                        grid: { borderDash: [5, 5], color: '#ecf0f1' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                },
+                plugins: { 
+                    legend: { display: false } // On cache la légende car inutile ici
+                }
+            }
+        });
+    });
+</script>
+
+{% endblock content %}

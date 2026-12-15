@@ -1,0 +1,659 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <meta name="description" content="">
+        <meta name="author" content="">
+
+        <title>Topic Listing Bootstrap 5 Template</title>
+
+        <!-- CSS FILES -->        
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans&display=swap" rel="stylesheet">
+                        
+        <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+
+        <link href="/static/css/bootstrap-icons.css" rel="stylesheet">
+
+        <link href="/static/css/templatemo-topic-listing.css" rel="stylesheet">      
+<!--
+
+TemplateMo 590 topic listing
+
+https://templatemo.com/tm-590-topic-listing
+
+-->
+    </head>
+    
+    <body id="top">
+
+        <main>
+
+            <nav class="navbar navbar-expand-lg">
+                <div class="container">
+                    <a class="navbar-brand" href="index.html">
+                        <i class="bi-back"></i>
+                        <span>NETFLOW</span>
+                    </a>
+                    {% if user.is_authenticated %}
+                    <div class="d-lg-none ms-auto me-4">
+                        <a href="#top" class="navbar-icon bi-person smoothscroll"></a>
+                    </div>
+    
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+    
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav ms-lg-5 me-lg-auto">
+                            <li class="nav-item">
+                                <a class="nav-link click-scroll" href="{% url 'users-home' %}">Home</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'Deploy_8' %}">Prediction</a>
+                            </li>
+                            
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'Air_db' %}">Database</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'users-profile' %}">Profile</a>
+                            </li>
+    
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'users-register' %}">Profile Database</a>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarLightDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">Report</a>
+
+                                <ul class="dropdown-menu dropdown-menu-light" aria-labelledby="navbarLightDropdownMenuLink">
+                                    <li><a class="dropdown-item" href="{% url 'Metrics_report' %}">Metrix Report</a></li>
+
+                                    <li><a class="dropdown-item" href="{% url 'Basic_report' %}">Basic Report</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                              <a class="nav-link" href="{% url 'logout_view' %}">Logout</a>
+                          </li>
+                          {% else %}
+                        
+
+                        </ul>
+
+                        <div class="d-none d-lg-block">
+                            <a href="{% url 'users-register' %}" class="navbar-icon bi-person smoothscroll"></a>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </nav>
+            
+
+            <section class="hero-section d-flex justify-content-center align-items-center" id="section_1">
+                <div class="container">
+                    <div class="row">
+
+                        <div class="col-lg-8 col-12 mx-auto">
+                            <h1 class="text-white text-center">NetFlow Attack Prediction System</h1>
+
+                            <h6 class="text-center">prediction of network threats using AI analytics</h6>
+
+                            <form method="get" class="custom-form mt-4 pt-2 mb-lg-0 mb-5" role="search">
+                               
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+
+            <section class="featured-section">
+                <div class="container">
+                    <div class="row justify-content-center">
+
+                        <div class="col-lg-4 col-12 mb-4 mb-lg-0">
+                            <div class="custom-block bg-white shadow-lg">
+                                <a href="topics-detail.html">
+                                    <div class="d-flex">
+                                        <div>
+                                          <h5 class="mb-2">PortScan Detection</h5>
+                                          <p class="mb-0">Monitor and predict port scanning attempts targeting your network using AI analytics.</p>
+                                        </div>
+
+                                        <span class="badge bg-design rounded-pill ms-auto">14</span>
+                                    </div>
+
+                                    <img src="/static/images/topics/undraw_Remote_design_team_re_urdx.png" class="custom-block-image img-fluid" alt="">
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 col-12">
+                            <div class="custom-block custom-block-overlay">
+                                <div class="d-flex flex-column h-100">
+                                    <img src="/static/images/businesswoman-using-tablet-analysis.jpg" class="custom-block-image img-fluid" alt="">
+
+                                    <div class="custom-block-overlay-text d-flex">
+                                        <div>
+                                          <h5 class="text-white mb-2">DDoS Attack Prediction</h5>
+                                          <p class="text-white">Detect abnormal traffic patterns indicating Distributed Denial of Service (DDoS) attacks with real-time AI prediction.a malicious attempt to disrupt the normal functioning of a targeted online service, like a website or network, by overwhelming it with a flood of internet traffic</p>
+                                          {% if user.is_authenticated %}
+                                          <a href="{% url 'Deploy_8' %}" class="btn custom-btn mt-2 mt-lg-3">MODEL</a>
+                                          {% else %}
+                                          <a href="{% url 'users-register' %}" class="btn custom-btn mt-2 mt-lg-3">LOGIN</a>
+                                           {% endif %} 
+                                        </div>
+                                        
+                                        <span class="badge bg-finance rounded-pill ms-auto">25</span>
+                                    </div>
+
+                                    <a href="#" class="custom-icon bi-bookmark ms-auto"></a>
+                                    </div>
+
+                                    <div class="section-overlay"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+            {% if user.is_authenticated %}
+            <section class="explore-section section-padding" id="section_2">
+              <div class="container">
+                <div class="row">
+        
+                    <div class="col-12 text-center">
+                        <h2 class="mb-4">Output Browse</h1>
+                    </div>
+        
+                </div>
+            </div>
+        
+            <div class="container-fluid">
+                <div class="row">
+                    <ul class="nav nav-tabs" id="myTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="design-tab" data-bs-toggle="tab" data-bs-target="#design-tab-pane" type="button" role="tab" aria-controls="design-tab-pane" aria-selected="true">Botnet</button>
+                        </li>
+        
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="marketing-tab" data-bs-toggle="tab" data-bs-target="#marketing-tab-pane" type="button" role="tab" aria-controls="marketing-tab-pane" aria-selected="false">DDoS</button>
+                        </li>
+        
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="finance-tab" data-bs-toggle="tab" data-bs-target="#finance-tab-pane" type="button" role="tab" aria-controls="finance-tab-pane" aria-selected="false">Infiltration</button>
+                        </li>
+        
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="music-tab" data-bs-toggle="tab" data-bs-target="#music-tab-pane" type="button" role="tab" aria-controls="music-tab-pane" aria-selected="false">Malware</button>
+                        </li>
+        
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="education-tab" data-bs-toggle="tab" data-bs-target="#education-tab-pane" type="button" role="tab" aria-controls="education-tab-pane" aria-selected="false">PortScan</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        
+              <div class="container">
+                  <div class="row">
+
+                      <div class="col-12">
+                          <div class="tab-content" id="myTabContent">
+                              <div class="tab-pane fade show active" id="design-tab-pane" role="tabpanel" aria-labelledby="design-tab" tabindex="0">
+                                  <div class="row">
+                                      <div class="col-lg-4 col-md-6 col-12 mb-4 mb-lg-0">
+                                          <div class="custom-block bg-white shadow-lg">
+                                              <a href="topics-detail.html">
+                                                  <div class="d-flex">
+                                                      <div>
+                                                        <h5 class="mb-2">Botnet Detection</h5>
+                                                        <p class="mb-0">Detect compromised hosts actively participating in botnet attacks.</p>
+                                                      </div>
+
+                                                      <span class="badge bg-design rounded-pill ms-auto">14</span>
+                                                  </div>
+
+                                                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrnplQDEpJDBiWuSmPTrSyH0nIPkNcOikGzJR3sj9Mt6Zgx4H_yHz1VR3u2zr4AlTpUQY&usqp=CAU" class="custom-block-image img-fluid" alt="Botnet Detection">
+                                                </a>
+                                          </div>
+                                      </div>
+
+                                      <div class="col-lg-4 col-md-6 col-12 mb-4 mb-lg-0">
+                                          <div class="custom-block bg-white shadow-lg">
+                                              <a href="topics-detail.html">
+                                                  <div class="d-flex">
+                                                      <div>
+                                                        <h5 class="mb-2">C&C Communication</h5>
+                                                        <p class="mb-0">Identify command-and-control (C&C) traffic between bots and servers.</p>
+                                                        </div>
+
+                                                      <span class="badge bg-design rounded-pill ms-auto">75</span>
+                                                  </div>
+
+                                                 <img src="data:image/png;base64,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" class="custom-block-image img-fluid" alt="C&C Communication">
+                                              </a>
+                                          </div>
+                                      </div>
+
+                                      <div class="col-lg-4 col-md-6 col-12">
+                                          <div class="custom-block bg-white shadow-lg">
+                                              <a href="topics-detail.html">
+                                                  <div class="d-flex">
+                                                      <div>
+                                                        <h5 class="mb-2">Anomaly Patterns</h5>
+                                                        <p class="mb-0">Detect unusual network behavior indicating botnet involvement.</p>
+                                                      </div>
+
+                                                      <span class="badge bg-design rounded-pill ms-auto">100</span>
+                                                  </div>
+
+                                                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRM1PcKC2b3Pq_wOEuDxjMhz74ZPV8LqT-gVA&s" class="custom-block-image img-fluid" alt="Anomaly Patterns">
+                                              </a>
+                                          </div>
+                                      </div>
+                                  </div>
+                              </div>
+
+                              <div class="tab-pane fade" id="marketing-tab-pane" role="tabpanel" aria-labelledby="marketing-tab" tabindex="0">
+                                  <div class="row">
+                                      <div class="col-lg-4 col-md-6 col-12 mb-4 mb-lg-3">
+                                              <div class="custom-block bg-white shadow-lg">
+                                                  <a href="topics-detail.html">
+                                                      <div class="d-flex">
+                                                          <div>
+                                                            <h5 class="mb-2">Volume-based DDoS</h5>
+                                                            <p class="mb-0">Detect network flood attacks targeting bandwidth and server capacity.</p>
+                                                          </div>
+
+                                                          <span class="badge bg-advertising rounded-pill ms-auto">30</span>
+                                                      </div>
+
+                                                        <img src="data:image/png;base64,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" class="custom-block-image img-fluid" alt="Volume-based DDoS">
+                                                  </a>
+                                              </div>
+                                          </div>
+
+                                          <div class="col-lg-4 col-md-6 col-12 mb-4 mb-lg-3">
+                                              <div class="custom-block bg-white shadow-lg">
+                                                  <a href="topics-detail.html">
+                                                      <div class="d-flex">
+                                                          <div>
+                                                            <h5 class="mb-2">Protocol Exploitation</h5>
+                                                            <p class="mb-0">Identify protocol-specific DDoS attacks like SYN floods and Ping of Death.</p>
+                                                          </div>
+
+                                                          <span class="badge bg-advertising rounded-pill ms-auto">65</span>
+                                                      </div>
+
+                                                         <img src="data:image/png;base64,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" class="custom-block-image img-fluid" alt="Protocol Exploitation DDoS">
+
+                                                  </a>
+                                              </div>
+                                          </div>
+
+                                          <div class="col-lg-4 col-md-6 col-12">
+                                              <div class="custom-block bg-white shadow-lg">
+                                                  <a href="topics-detail.html">
+                                                      <div class="d-flex">
+                                                          <div>
+                                                            <h5 class="mb-2">App-layer DDoS</h5>
+                                                            <p class="mb-0">Detect attacks targeting application services like HTTP or DNS services.</p>
+                                                          </div>
+
+                                                          <span class="badge bg-advertising rounded-pill ms-auto">50</span>
+                                                      </div>
+
+                                                      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBkDdCEsS-7-DGyf4jSymxixbyQ5AMH5kSIg&s" class="custom-block-image img-fluid" alt="App-layer DDoS">
+                                                    </a>
+                                              </div>
+                                          </div>
+                                      </div>
+                                </div>
+
+                              <div class="tab-pane fade" id="finance-tab-pane" role="tabpanel" aria-labelledby="finance-tab" tabindex="0">   <div class="row">
+                                      <div class="col-lg-6 col-md-6 col-12 mb-4 mb-lg-0">
+                                          <div class="custom-block bg-white shadow-lg">
+                                              <a href="topics-detail.html">
+                                                  <div class="d-flex">
+                                                      <div>
+                                                        <h5 class="mb-2">Infiltration Detection</h5>
+                                                        <p class="mb-0">Identify unauthorized access and internal security breaches in real time using advanced anomaly detection models.</p>
+                                                      </div>
+
+                                                      <span class="badge bg-finance rounded-pill ms-auto">30</span>
+                                                  </div>
+
+                                                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdfDv4X2NBLYhpobhv0ERWnn9-bCzUaOEB6w&s" class="custom-block-image img-fluid" alt="">
+                                              </a>
+                                          </div>
+                                      </div>
+
+                                      <div class="col-lg-6 col-md-6 col-12">
+                                          <div class="custom-block custom-block-overlay">
+                                              <div class="d-flex flex-column h-100">
+                                                  <img src="images/businesswoman-using-tablet-analysis-graph-company-finance-strategy-statistics-success-concept-planning-future-office-room.jpg" class="custom-block-image img-fluid" alt="">
+
+                                                  <div class="custom-block-overlay-text d-flex">
+                                                      <div>
+                                                        <h5 class="text-white mb-2">Network Infiltration Alert</h5>
+                                                        <p class="text-white">Monitor suspicious activities like unauthorized remote logins, lateral movement, and data exfiltration attempts. Stay ahead with proactive threat intelligence.</p>
+                            
+                                                          <a href="https://en.wikipedia.org/wiki/Threat" class="btn custom-btn mt-2 mt-lg-3">Learn More</a>
+                                                      </div>
+
+                                                      <span class="badge bg-finance rounded-pill ms-auto">25</span>
+                                                  </div>
+
+                                                  
+                                                  <div class="section-overlay"></div>
+                                              </div>
+                                          </div>
+                                      </div>
+                                  </div>
+                              </div>
+
+                              <div class="tab-pane fade" id="music-tab-pane" role="tabpanel" aria-labelledby="music-tab" tabindex="0">
+                                  <div class="row">
+                                      <div class="col-lg-4 col-md-6 col-12 mb-4 mb-lg-3">
+                                          <div class="custom-block bg-white shadow-lg">
+                                              <a href="topics-detail.html">
+                                                  <div class="d-flex">
+                                                      <div>
+                                                        <h5 class="mb-2">File-Based Malware Detection</h5>
+                                                        <p class="mb-0">Identify and quarantine suspicious executable files and scripts that show malware-like behavior within the system.</p>
+                                                      </div>
+
+                                                      <span class="badge bg-music rounded-pill ms-auto">45</span>
+                                                  </div>
+
+                                                  <img src="data:image/png;base64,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" class="custom-block-image img-fluid" alt="">
+                                              </a>
+                                          </div>
+                                      </div>
+
+                                      <div class="col-lg-4 col-md-6 col-12 mb-4 mb-lg-3">
+                                          <div class="custom-block bg-white shadow-lg">
+                                              <a href="topics-detail.html">
+                                                  <div class="d-flex">
+                                                      <div>
+                                                        <h5 class="mb-2">Network Malware Detection</h5>
+                                                        <p class="mb-0">Monitor network traffic for abnormal patterns and malicious payloads attempting to exploit vulnerabilities.</p>
+                                                      </div>
+
+                                                      <span class="badge bg-music rounded-pill ms-auto">45</span>
+                                                  </div>
+
+                                                  <img src="data:image/jpeg;base64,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" class="custom-block-image img-fluid" alt="">
+                                              </a>
+                                          </div>
+                                      </div>
+
+                                      <div class="col-lg-4 col-md-6 col-12">
+                                          <div class="custom-block bg-white shadow-lg">
+                                              <a href="topics-detail.html">
+                                                  <div class="d-flex">
+                                                      <div>
+                                                        <h5 class="mb-2">Ransomware Alert System</h5>
+                                                        <p class="mb-0">Detect ransomware encryption behavior and block access to critical files before damage occurs.</p>
+                                                      </div>
+
+                                                      <span class="badge bg-music rounded-pill ms-auto">20</span>
+                                                  </div>
+
+                                                  <img src="data:image/png;base64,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" class="custom-block-image img-fluid" alt="">
+                                              </a>
+                                          </div>
+                                      </div>
+                                  </div>
+                              </div>
+
+                              <div class="tab-pane fade" id="education-tab-pane" role="tabpanel" aria-labelledby="education-tab" tabindex="0">
+                                  <div class="row">
+                                      <div class="col-lg-6 col-md-6 col-12 mb-4 mb-lg-3">
+                                          <div class="custom-block bg-white shadow-lg">
+                                              <a href="topics-detail.html">
+                                                  <div class="d-flex">
+                                                      <div>
+                                                        <h5 class="mb-2">PortScan Detection</h5>
+                                                        <p class="mb-0">Detect malicious port scanning attempts targeting open ports on your network to identify possible intrusions before exploitation.</p>
+                                                      </div>
+
+                                                      <span class="badge bg-education rounded-pill ms-auto">80</span>
+                                                  </div>
+
+                                                  <img src="data:image/png;base64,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" class="custom-block-image img-fluid" alt="">
+                                              </a>
+                                          </div>
+                                      </div>
+
+                                      <div class="col-lg-6 col-md-6 col-12">
+                                          <div class="custom-block bg-white shadow-lg">
+                                              <a href="topics-detail.html">
+                                                  <div class="d-flex">
+                                                      <div>
+                                                        <h5 class="mb-2">Blocked IP Management</h5>
+                                                        <p class="mb-0">Automatically block and manage IP addresses flagged for performing unauthorized port scans and intrusion attempts.</p>
+                                                      </div>
+
+                                                      <span class="badge bg-education rounded-pill ms-auto">75</span>
+                                                  </div>
+
+                                                  <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMTEhUSExEWFhAXFRoXFxYWFhcYFhUXFRYYFxYYGBgeHSkgGB0lGxcXIjEhJSkrLi4uFx8zODMsNygtLisBCgoKDg0OGxAQGy8mHyUtMi0tLS0tLy0tLS8wLS0tLS0vLS0tLS0tLS0tLy0tLy0tLS0tLS0tLS0tLS0tLS0tLf/AABEIAOEA4QMBEQACEQEDEQH/xAAbAAEAAgMBAQAAAAAAAAAAAAAABAUDBgcCAf/EAFEQAAEDAgIFBQgMCwcFAQAAAAEAAgMEERIhBQYxQVETImFxkQcVMlKBkqHRFBYzNEJTYpOisbLBIyRUY2RygqOz0uIXNXN00+HwQ1VmwsNE/8QAGgEBAAMBAQEAAAAAAAAAAAAAAAECAwQFBv/EADsRAAIBAgQCBggEBgIDAAAAAAABAgMRBBIhMRNRBTJBYYGRFCJxobHB0fAVM1LhBiNCYpLxcsIkNFP/2gAMAwEAAhEDEQA/AO4oAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgPBlaPhDtU5XyFzz7Ib4wU5JciLo+idvjDtTJLkLntrgdhUWsSfVACAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgMcswbtPrVoxcthchy1xOwW+tbKku0rmIz5CdpJWiSWxU8qQEAQBAZWVDhv7c1RwiybkqKuHwhbpCzlS5E5iW1wOY2LJqxY+qAEAQBAEAQBAEAQBAEAQBAEAQBAEAQEWqqrZDb9S1hTvqyGyvc6+Z2rdKxQ+KQRaiuaw4SCT0W+8rz8T0jToTySTb7rfNo66ODnVjmTRj76N8V30fWsPxmj+mXu+pr+HVOa9/0HfRviu+j60/GaP6Ze76j8Oqc17/AKGWmrWvNgCDa+dvuPSunC9IU8RJwimna+v7NmNfCTpRzNokruOUICm07rPT0pwyOJktfAwXcBxNyA3ykLtw2ArYhXgtOb2KTqRjuZNXdbIKg2heQ+1zG8WcRxGZDvIclXF9HVaCvUWnNffxEKqlsbXTzhw6d4XlSg4mydzKqEhAEAQBAEAQBAEAQBAUmndYmU5wBuOW1yL2DQdmI2OfRbsuFxYrGxoera7O3C4KVZZr2RG0TrOZMRkjDGNFy8OyHWCOGd7rnpdJ5n60beP+jav0fktlld8rGyL1TzAgCAjVlRhFh4R9C0pwvqyGytXSUCAICurGAuN+j6gvmOlP/YfsR7GDdqSIkkIaCS6wG02Xm2OxSbdkj7HT3AINwc1KVw520ZNo4rOFvFP1tXq9Eq1d/wDF/FHBjXen4r4Mn2X0Z5QAQGmdzymilrax84DqlrzhDwDhGN7XFoPCzW33Cw3r2elpzp4alGnpBrW3sVr+99/gYUUnOTe41/po4tIUT4GhtS54xhgAuMbGtLgOIMjb7wDwToqc6mEqxqu8UtL+xt+Wj7n7RWSU4tbm6NJBuF4rSaszctKeYOF9+8LlnHKy6dzKqkhAEAQBAEAQBAEAQHO6+mD6uZsjsLi84em+bAf2bL5rFRviJqXP/XuPo6E8uHg4q6tr8/eeNJuEUbYAc/Cef+f8sAsJ+rHKXpLPN1H4FvQzyiNgMjhZjcr7MhkvtsJTSoQU1rlV/bY+axEk6snHa7+Jn9ky/Gu7V0ZIcjG7IVbrA2I4ZKoNdwLs+i4GxXjRjLaJDlbtPsVS6QY2zYmn4QdcHyq2WMdMovc9/hPjD2lPU5DUfhPjD2lPU5DU9RTva5oLrgm2fSbfeolGLi7IXJc0JLibXv0jhZfOY7AVa1XPG1rHo4fEQhDKyk0npWJrnwPDw+1jZoNsbbi2ee0KkOgcXUjmSVvabxxtOLTuWkbrADCcgBu3eVY/hWI5LzIeMpN3uaxrJpRkgEbQ4Oa84ri2y4I28V9B0L0XXw1Z1alrONlrfdp/I5sViIThljz+pCi0YS0HlLXAOw7/ACqmI/iaFKrKnwr5W1fNbZ25FodHuUVLNv3fuQ6qMscW4r239YuvcwGLWLoRrJWvfT2Nr5HHWpcKbhcp9JRua4TMcWuG0tJDgdlwRmOC9rDTUlw5arvOOrG3rIaNic5xmeS5x2FxJcTsJJOZ4KMTNRXDjovvQUo/1MvdGTObNGQ4g4279xcAQvOqxTg78joOowS4XX3b+pfPyjmVi6di1BXIXPqAIAgCAIAgCAIAgKHWnRUcjOUItI2wDhvBdsI3jNY1MDTxUkpaPmjpoYypQXq6rkzX6fRLQQ5zi87bHZ5eKvQ6Go0p55Nya57F63SdSccsUolkvWPNMFfMWRSPAu5rHOA4lrSR9StFXaQZQdzKsjBqDLE+SV1nGQRPluCDdpwtNiTc9PkTGxk8tnpyvYik9yu1Xq/x2ZkbSyF5kcIyLYMLubcfBIHNt5Ny6Jx/lq+r01Kxepuq5y4QGKTwmfrD6wrLqsFwuUsc81oP45L+x/DavZwn5K8fiVe5Ys1oGDOMmS3EYSePEdSxeC9bR6EGuSvLiXHaSSesm5XckkrIknRaVIAGEZADbwXzlf8AhqjVqyqcRrM29l2u53w6QlGKjlWhEqZsbi4i1/uFl7WBwkcJQjRi7pX1fe7nJWqupNzZhc0EEHYV1ptO6MmrhrQBYbAjbbuwtCRQe6x/4jPtBZ1Oo/YyTqC8AsWNBJcW4fUuerGzuXRKWRIQBAEAQBAEAQBAQNOe4u62/aC3w/5iKy2KFmwdS7XuZnqygHwt6MkBl1bEVJEYmMdhL3P3HN249QAHUAsq9OVWWa5aLUVYhPoo/ZEtS1tny2v0AADLrLQStoXUFB9hV73M1lICAxSeGz9YfWFZdVguFyljnmtPvub9j+G1ezg/yV4/Eq9zNHqtUkA4Wi4vm4Xz4qrxtFO1/cQevapU+Kzzwo9Oo9/kB7VKnxWeeE9Oo9/kB7VKnxWeeE9Oo9/kB7VKnxWeeE9Oo9/kB7VKnxWeeE9Oo9/kCEKN8VQyN4s4PZvuLFwIIK24kalJyjtZknSF4ZYzUj7OHTl2qlRXiSi1XKXCAIAgCAIAgCAICBpz3F3W37QW+H/MRWWxrFdE50dm7ct9r8V6NNpTuzJ7FP3vl8T0t9a6uLDmVsx3vl8T0t9acWHMWY73y+J6W+tOLDmLMd75fE9LfWnFhzFmO98vielvrTiw5izPcNBKHA4bZjO4y9KrKrCwsxrfoV1XE2Fs7oTygOJoJvbKxAcCRnfbtaFzLZly8pYXxPijM8kjTG4HlMBJLAyzrhoN9t7k7VyljUNaffc37H8Nq9nB/krx+JV7ljBTyYW20nG0WHN5Y83LZtyssZSjd/yX5EHis5VjC8aSa8j4LZiXHPcLqYZJSs6VvAHqnZK5rXHSbGkgHCZiC242EX2qJOCbXBb8AYaOSZ5eDpAMwusC6VwD9vObc5jL0q81Tik1Svfu2BK5CT/usfz5/mWeaH/xfkCoqdJTtc5oqnuANsTZHFrukG66Y0aUknkS8CTBSyudMxznFzjIy5JJJ5w3lXlFRptJdjB01eCWPjngZk2WdWrCnHNN2RaEJSdootqaqY++F17bRvHkXFTqwqdV3NZ05Q6yMy0KBAEAQBAEAQBAQNO+4u62/aC3w/5iKy2NXrXO5PmXvls223r0YJZ9TJ7FRjm/OfSXVan3FdRjm/OfSS1PuGoxzfnPpJan3DUY5vzn0ktT7hqMc35z6SWp9w1PcLpsQ902jbit5bqslTt2DUuJPDZ+sPrC5l1WXJdT7vD+rJ9TFylit0vqyJpTKJSwuAxDDiBLRYEZi2QHYuyji3TjltcixD9pn6R+7/rWv4h/b7/2Fh7TP0j93/Wn4h/b7/2Fh7TP0j93/Wn4h/b7/wBhYe0z9I/d/wBafiH9vv8A2Fh7TP0j93/Wn4h/b7/2Fh7TP0j93/Wn4h/b7/2FjNR6otY9rzMXBrg6wZhvY3GeIqs8c5RaUfeLGyrgJMc8Ida+wEG3GxvmsK2HjVlFy/pdzWnVcE7dqsQ3aUEUnKGwuMFs7G1rE24W9JXzssY4VpVLb6HpwwznTUF2alrQaVc+UMLRYsc64v8ABLR/7Lsw2MlVqZGuy/wOarh1CGZPtXzLZegcgQBAEAQBAEBW6caXROaNuR67EFdGHsppsrLY1ttQALEG4XoOFzO5C01p1lPC6VwJtkGi13OOwdHXwBVZrKrslanO5O6BWF2IGMN8TBdvaTi9K5uIy+VGx6sa98vI2GaMNkdfC5l8LiASQWm5bkDncrSE8zsyrjY2/wBlDpW/DZW49lDpThsXHsodKZGLn2LnvbYbCCe0H7kfqxdxuTKn3eH9WT6mLkLE1AEAQH2yAWQGt69axuooGvjax0r34Gh97AYXOLi0EF2wDaPCHlvTjmZScsqNC/tTq/EpfMk/1VvwF3/fgY8Z9w/tTq/EpfMk/wBVOAu/78Bxn3Hr+0+t+Lpvm5f9VRwY95PFkP7T634um+bl/wBVODHvHFkbPSaxUlTExz54o35FzHva0tI8JtnEXB4r47FdH14VGsravulc9/DY2nlvmtptextWqszJ5HSxSNfHGHRkscHDG7A6wI4NA84dK3wWGqQnnmmtLa6cvoZYitB08sXe77O6/wBTaF6hwhAEAQBAEB8JQEKTO63WhUh3WxU553ZKj8DTx3zdK5/mMw//AE9Kqy0TVNHajTzQxTMfGGyXJvf8GwXs8+Nm22EZ84dNsJVlFtHTDDymk12mzaqagiKdsz5y90bmPY5rQxnww9lsZcXZNuSALOFrm9ohWzyRath3Ti77nSLrqOIIAgIVRWuEhjZHjcGNe4lwaAHlwaL2NzzHejirZVa7ZDlYjmOqfIx4hhAaHDOZ/wAO3CHLYobprtfl+5GZnjWGtnpaaWpc2EiNt8Ic84iSABew3kblNPLOSirhuyuQNbdJzRUdROyTkywtYyzWklxLGuuXAg2JfkAPBCtTSckmRKTJcBkkho2zPOORrTNhOAvcIC8i7bWGOxIFr2tsJBo7Xdiy2J3eqLxT58n8ygkd6ovFPnyfzIDn3dc0FC2OGpaHCUP5LwnEFpa9+wk53G7itqO9jKq7I2LX/SNTEYIKOMcrM5wMnJtcGBpaAOcC1ty7adzSuS6WrNqcHJnjUisrDNLTVzGuexoeyQMYA4Yi0i7AG8CBYO236IUk9ialNw7DRtGe6VNu9vvh/v62Pwj7n8n713vZb7dhxc9vEsM//H+xqr/kT5GKqHMd/cPgnwA3HsPgZeFw6bJ/kPI3DuGD8Tn/AMyf4MS5sYvXXs+bN6HVZ0hchuEAQBAEAQHiU5FTHcMirUqQ3tsbLZO6KnIu7HWXqYY/EhLvLI8i3ZGO1QyyJPcimk5OYOcXw42sbHe4YTic8tHwQS8dFxxXHiOskkejg16kpN2tty01fyOl09MGbCbcMrA8dl7nr3Ba0aGR3ZjiMVxI2Xn8jOuk4jEWMc4h4vGxuJwPg57D02DXbeKq5di3JcbK7IWrjfxaM4cOMGTD4plcZC3oAxWt0K8pZm/Ly0Dg46P7vqQ67S7KblqiVrnNM7YWhlsRwwhx2kAAO5RawoyqtQjyvr7f9GUnbVmvya40pqm1fI1GNkZjazGwRgG9zbbc342yB3LrWCq8J07qzd+25TOr3LHT+m/ZlHBhjLWz1cUWEkEkCXnHLdzT2LkVDgzkm9l8S2bMVfdMrANGwsH/AFpuUPU7HKR2vHYlJevJ8tPvyDIehNLzSQQP5fNrbDZkWgxn716FOjSlBPKVcpczfNX6hz4GOe7E4lwJyzs9wGzoC4MTBRqNR20+BrB3WpYrAsaH3YvekP8AmB/ClW1DrGVbZFnrVpiSCupmhuKncx4lBLRhu9mCS53ts7LgT0Lzazglq9T1Oj8PXq3yRvHt5f77kRtDaZll0pyYFqNsDg2xBEkmJji822G1wB0E3N8q0JQa0epfpDDV6avKPq8/r2o0rRjSZKmzdGn8Yf7+cA/wj4HOHN+9eu9lvt2Hhc9vEsMB8TQHnj+dV/yHkYqphwO5mgvBPgPGPYfA5/hcOmyn/IeRuHcN95z/AOZP8GJcuM669nzZ0UOqzo65DcIAgCAIAgMc+xWjuQyMtCDW9edLGnhBYbSvdhafFAF3O6xkP2ltSV3YyqyyrQ4dUUslTUyXeTYjE9xubWy6yssRVVPVnf0dgp4p5YuyWrf32mz6NHscNERLS3YQc89t+N15MqkpSzdp9pTwtKnSVFL1e/4+03XVfWQvdyM5GM+A/Zi+S75XA7+vb34bEZvVlufP9KdFKmuNRWnauXeu7ny9m21rtPnyp0pS1DxLGySIQyjCbxv5RrXMDHYXh9uNubldZOrGm07O+++nlb5nRCjxVvpta3zv2lpCwAADYBYdW5KStBFa8s1Rs1DT7Z300AghbNjfNM4ujjkDeUeXR2DxYc15HUF6OHcFOTm7bLdr27HHPuNeGhtIOzFGzyU1J/Iuzj4df1v/ACl9SmWXIvNJwvjbo6EgCYNmle0BrQ17YXYBhYA0fhHgZLgzKU5yW10l9v2GiVrFJ3Zpmg00DfBYx7vOLWD7BVKN8rb7fv5kMj6Co3Np4gDYFgdtO1/OP1r1qWWMEijudE1WH4szrf8AxHLzMZ+c/D4G1PqlquYuaJ3YW/ikXAVAueF4pBmtqHWMq2xo+lNbnzSuldG0Fx2YyQAAAAMuhc0+jYyldyfkethunp4ekqUaasu/9jHR60PjkZI1jbscHDnHOx2bN+zyqI9GRi01J+Ret/EM6tOVOVNWatu/oYaPTjWOkc6kp5jJIX3la5xbiJJa0hwyzXe4N2s2jwE0SfbNF/22i+bf/Oo4b/UxmXJHibWONzS0aOo2kgi4Y+4uLXHP2hOG/wBTGZckdM7ho/E5juNSbHjaKILjxnXXs+p0UOqdGXIbhAEAQBAEB4lGRUx3DIq1Kmg91MG9Md34UeU8kR9RXRQ7Tnr9hodDCBJI4fCDL9YxD6rLh6R3j4/I+l/hnq1PD5kuZ1mk8M+zNeafUM+yjJSiTetS9MyTtcyQXMYH4S+bgdzuJFtvb0+nhqzkmpdh8l0xgKdCSnT/AKuzl7Pp5d2xbSq34tTuOS3Bp9/zPbxcEA2NtvDpXaeeV1DTzxsYwciWsa1oyfsaABv6FaWWTb1KKNiNQaaqZ5aiICJvISBhPPs7EwOuM8ttlHDgknqNWY6nQs0k7Z3SR3ZHgawNdYnlo5CSSeDC23yldTio5V96WGUptcdXi8z10rmERUUrWRhpNntY8tfiJ3Ek7NtlMJKyiuYy21K+jIEbBwY0djQvXS0Mjc9WPezOt/8AEcvMxf5r8PgjWHVLVcxc8yxtcC1zQ5p2hwBB6wUBG71Qfk8XzbPUl2RZDvVB+TxfNs9SXYsh3qg/J4vm2epLsWRZUmg6cNzpobnP3JnqXPObb0ZdRRm7y035ND80z1KmeXMmyJcMLWNDWNDWjYGgADqAVW7kntAEAQBAEAQAoCERZbFTT+6fT4qVkg2xytJ6nAt+stWtF+sY116tznVJtcer7z965ekXrHx+R9F/DCdqr/4/9jLUC7HD5J+peYfUvYmaKoTUSMiDg0v2OOYFml33elXhHNKxjia6oUnVavb62Oh6O0K2CMMw7DfFxPWt+G47nzlXG8eWZPwJ7jhaXuvYAk5bgLruw1PzZ5WJqXdlsiv7/wAPF3mleh6JUOTOjHUaxxNbdrXvduaAB6XEAJ6JUGdGtavaXkiqKmSWnsyeRr+ZK1xZhaGWIIbfZe4PkKtLCzaXcVU0bT3/AIeLvNKr6JULZ0a7rZpySaGWngp7tkY5hkkkDbBwsS1ovfykK0cLNO5VzTVikipn4RdoBtmL3sevevWU9NTGxuOr+k4YoGMkccYxXAaSM3EjPqK8zE0Kk6jlFafsbQkkrM2enLHNa9ubXAEX4FebLNFtM1RmA6FW5J9UA+KQeo4QTsyUOTSCRMWJYIAgCAIAgCAIAgCAwVDN6vB9hDNf1zhDqGoB3R4vKwh49LVtDrIyqL1Gcq1dLeXYJBeNzw0jdzmhoPkJB8i0xFKM4O61LYHF1aFRZJNJ7rsfZsdArNWIHxvY1uBzm2D7XLTuP+114/DR9LHH1lJNu5U6M1QmhkjcKhjmse03wOa7CHAkDnEHLLNRGm007m9XpGNSlKDhumt/2N+9lN6V3cWJ876NPuPhka8FpGRFiDsNxmOw+lWhVV7opOhKKNP7odAIaUSU7cDmytxuGdmFrxne+WIsXfRxFRys2c0oqxzjvnP8aexvqXXxJcytkfe+c/xp7G+pOJLmLId85/jT2N9ScSXMWQ75zfGu7G+pOJLmLI+99JvjXdjfUnElzFkbL3P5DPVcnMcbOSc6x4gtscusrKvWnGN0yYxVzqsUYaA1os0CwHABea227s0PagkIA0XQEtjbBZN3LHpQAgCAIAgCAIAgCAID4QgKDW9lqOp4ci/7JW9N3kjKp1WcKq8QFwSG4bm26230Lqnou45qerSW5ZR90OqAty7D0ljb+gBcP/j8z0k8Uuw8S6/1Z/8A0hvVHH97SpTw/Mh+lvs+Bi9vFXa3sw2PyY79uG4U5sP3C2L7/cQ361VFyWyDlPjsI5W3i4vhN6HA7SuGvKGf+XsenhuJk/m7/AvtXe6ZUxuDKoienJs4loEjWnIkYQA8AX5pBJ2XCmniJR0ZnWwsZ3cdH7i97ptFAyKmfTxRNa8uOKJjWh7S1pabtGYzuOtexh5uV9bnkTVtDadWdBUrqOnc+lhc90MZc50TCSSwXJJGZWdSclJ6slJWLP2u0f5HT/Mx+pU4k+bJsh7XaP8AI6f5mP1JxJ82LIDV2j/I6f5mP+VOJPmxZHNdQnFmkJLDIMlAG4DG22S7Kkc0FcotzpkFeTtHXxCwlSXYWTJ4cMs9uzpWBJ6aLqLkkqOO3Wsm7kntQSEAQBAEAQBAEAQBAEAQFZrNAZKSoYBdzoZABxOA29Nlem7STKzV4tHCYjdq9I89MoK3QjwSY+c3hexHRntXk1sDJO9PVHt0OkINWqaP3EXvXN8We1vrWHolb9Jv6ZQ/V8R3rm+LPa31p6JW/SPTKH6viRpY3MNnAhw3LGcJQdpI3hOM1mi7oyRPv1qpqmbXS1cz6GNj84Y53tiJ25sa57P1QS0j9YjcF6/RrbTueVj4xU01v2natVfeVN/gR/YCvU679pyrYtVmSEACA5HqZ/eEvVL9sL0ZdVGRv8mXO8h6uPk9aotdCTmvdXoAJop/Gjw/tMdcW4ZO+itKezMai1udC7nOlXmgiNQXGTnAOcDidGHHk3EnbzbZ7wAd91xVqTc3l2N6cvV1NtgqGvF2m65pQcdzRO5lVSQgCAIAgCAIAgCAIAgCAIDl+svc+lY90lIA+NxvyVw1zL7mk5FvlBGQzXZTxCtaRyzoNO8TXPa7Wfkk3mLbiw5mXDlyINTTPjkEL2ObM61mOFnHEbNsOk5KVOLV7kOLWlid7Xaz8km8wqOLDmTw5cjyzUKoqpGNfE+FgPOkcALM3gA7Tw6VzYmFOqlrqjrwtWpRb00ZcU/c7oWSGNwldYkAuksTbZfCAMx0Ly3FKTie+lekprc+a/0ccMFNDEwMia5+Fo2DIXPEknMk5lep0fo2jy8brZm+aq+8qb/Aj+wFNTrv2nKti1WZIQHprDwUNoHI9SaiOPSEplNmYZRsLs+UbuAPSvRnCU4JQ3M00nqdOFPHK3FC8OG8X9HEHoK5c86btUVi1k9jV9Manuq5oXSPHIxZcna7pJA7nB52NZYNucycRGRsVq66jsUdPNubS3Qp+E4HyXHkGwLF4ldiNMhPo6QR3sbkrCpUcyyViSsyQgCAIAgCAIAgCAIAgCAIAgCA5Br5/fdP+tTfxl00/wAt+JhPro6+uY3CA13WKj54kbtI9I/2suerHW6PVwNb1ckjRu6K8uhp3Hx3g9YDV6HRzvdnJ0glGSijfNSpA6ipwQLiGPyjCFnUk+JJd7Od07RT5ovcA4BUuyp9AUA+oDh2rlA+aukjZbFeQ5mwADxcntC9qNWNKKlLkYNN6I2/TLX0DoxE78I5hLnkdOwDYBkrUZLFJua0T2Il6mxW+2ypZch7bkn4Ddp27ugdi19Boy0t7ynFkjoer1Y6amilfbG5tzbIX2XsvFxNNU6sox2R0wd4pssVgWCAIAgCAIAgCAIAgCAIAgML6pg2vaPKFZQk9kRdGF2lIh8K/UD6ldUJ8hmREqtYoI83uwj5RaPrKusPIq5pbnKNbtKxy6UhqGG8bXQknP8A6T8TvQtY03FZTGU05XOlwa2xP8AsPRjz7LXVfRe81VRMzHWD5Le0qfRe8ZzDPpXlRhsOOV75LKvh1CDkdGFn/MSRpHdHf+DhbuxvPlLWj7lbo+3rGmOTumbTqnPalpy3aImD6IuufERcKr8zSlapSS8Cwk1iLXFpaLjLfZc7xuFU3CTa8NPcUeEq2urMznTZBsWC/WvRWHjJXTORtp2aPbdN/m/pf7J6N3kZjmeoFUGaRkeQbFsuQ6ZGldVaDlTSKxepe6/VjXvicARzXDPfmD966Oj6bjGSM6z2NNkfdeolYwbOv6pvaKSBuIYuTblcXzF9i+ZxifGk+87afVRcrlLhAEAQBAEAQBAEAQBAVGkNJuDixotbedvkXVSoxauyjZVyzOd4TiesrpUUtkVMEzyBkL/crJXIZoFJparqah8DjJG1pdcgYQ0A2ANgL33Z59SvlMnmfaXkGgIQbuBe7i4/cLX8qWRGRE0UUYt+CZls5rcr7bZKbItYi1GhIH/Awni3L0bPQlkVcUUOn3zUYa6J8j2ONs8ww7r5EZ9W5RYjK1szaND1j+Sjkew43MBc3IEEgE5G1lyY/Pw0oRcnfst82juwUoxneTS07Si1+qMbYuaQAXbbcBwXP0dGspydSDirK17d/Js3xlSnJLLK5sGrmkAylibgcTgaRa1jkN98lx1/SOLJcOUtXZ6WtfTW+nj4bG9GVFU16yWiv7fZ2iUFzi42bc3sM/SsYdB1KsnOtJRv2LV+bsvcxPpGEVaCv3vT79x7A6STxJuV7+Gw0MPHLC/PVtv79h5latKrK8vcegV0GRpeqriKt+fwX/aCMlm5vohKLPF27c77eg7UVRwd0RluYmauwg3w9pcR2Eq7xVTmOGi0iitvJ+pc7dy6RJiqHt8FxHly7Nio4Re6LXLbRmkHPOFwzte46OK5atFRV0WTLNc5YIAgCAIAgCAIAgMNRSsf4Tb9O/tV4zlHYhq5Al0KPgvI6xf1LZYl9qIykZ+iJBswnyrRYiBGVkeTRsm+O/YVoq0OZGUjP0ed8bh5HK6qrmVymF1IOkK2cjKjz7FHFTmGUexflehMwynz2J8r0f7pmGUxVGi2SCzw1wBuA5oNimcZTK2iAAANgMgALAAbgmcZT77EHFMwyn0Uo4lRmYyo9Cnb/wAKZmTZHmm0dG1xeyJoedrmtFzc3OfWquXMmxNbTPOxjvNKrniu0mxlbo6U/APlIH3qrrQXaLMzs0O87S0dpVHiI9hOVkmLQzR4TierJZvEvsROUsIIGsFmtA/5vO9YSk5blrGRVAQBAEAQBAEAQBAEAQBAEAQBAeSwcB2KbsHkwM8RvYFOeXMWPJpWfFt80Kc8ubIsh7Ej+LZ5o9ScSXNiyHsSP4tnmj1JxJc2LIClZ4jfNCjPLmLI9CBvit7AmaXMmx6DRwCi7B6UAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCA//2Q==" class="custom-block-image img-fluid" alt="">
+                                              </a>
+                                          </div>
+                                      </div>
+                                  </div>
+                              </div>
+                          </div>
+
+                  </div>
+              </div>
+          </section>
+
+
+
+            <section class="timeline-section section-padding" id="section_3">
+              <div class="section-overlay"></div>
+          
+              <div class="container">
+                  <div class="row">
+          
+                      <div class="col-12 text-center">
+                          <h2 class="text-white mb-4">How Does NetFlow Attack Prediction Work?</h2>
+                      </div>
+          
+                      <div class="col-lg-10 col-12 mx-auto">
+                          <div class="timeline-container">
+                              <ul class="vertical-scrollable-timeline" id="vertical-scrollable-timeline">
+                                  <div class="list-progress">
+                                      <div class="inner"></div>
+                                  </div>
+          
+                                  <li>
+                                      <h4 class="text-white mb-3">Capture NetFlow Data</h4>
+                                      <p class="text-white">Network devices like routers and switches export NetFlow records containing details about network traffic such as source, destination, protocols, and packet counts. This data is continuously collected for monitoring network activity.</p>
+                                      <div class="icon-holder">
+                                          <i class="bi-router"></i>
+                                      </div>
+                                  </li>
+          
+                                  <li>
+                                      <h4 class="text-white mb-3">Preprocess & Analyze Traffic</h4>
+                                      <p class="text-white">Collected NetFlow records are cleaned, normalized, and processed to extract relevant features. Statistical and behavioral patterns of the traffic are analyzed to identify anomalies and potential security threats.</p>
+                                      <div class="icon-holder">
+                                          <i class="bi-gear"></i>
+                                      </div>
+                                  </li>
+          
+                                  <li>
+                                      <h4 class="text-white mb-3">Predict Attack Type</h4>
+                                      <p class="text-white">Using a trained Machine Learning or Deep Learning model, the processed NetFlow data is classified into categories such as Normal, PortScan, Botnet, or DDoS. The system then alerts network administrators about potential threats for immediate response.</p>
+                                      <div class="icon-holder">
+                                          <i class="bi-shield-check"></i>
+                                      </div>
+                                  </li>
+                              </ul>
+                          </div>
+                      </div>
+          
+                      <div class="col-12 text-center mt-5">
+                          <p class="text-white">
+                              Want to learn more?
+                              <a href="#" class="btn custom-btn custom-border-btn ms-3">Explore Documentation</a>
+                          </p>
+                      </div>
+                  </div>
+              </div>/static/images/faq_graphic.jpg
+          </section>
+          
+
+          <section class="faq-section section-padding" id="section_4">
+            <div class="container">
+                <div class="row">
+        
+                    <div class="col-lg-6 col-12">
+                        <h2 class="mb-4">Frequently Asked Questions</h2>
+                    </div>
+        
+                    <div class="clearfix"></div>
+        
+                    <div class="col-lg-5 col-12">
+                        <img src="/static/images/faq_graphic.jpg" class="img-fluid" alt="NetFlow FAQs">
+                    </div>
+        
+                    <div class="col-lg-6 col-12 m-auto">
+                        <div class="accordion" id="accordionExample">
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingOne">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                        What is NetFlow Attack Prediction?
+                                    </button>
+                                </h2>
+                                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        NetFlow Attack Prediction is a technique that analyzes network traffic flow data to detect abnormal patterns and predict possible cyberattacks, such as DDoS, Port Scans, or Botnet activity in real time.
+                                    </div>
+                                </div>
+                            </div>
+        
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingTwo">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                        How does the prediction system work?
+                                    </button>
+                                </h2>
+                                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        The system captures NetFlow data from routers and switches, preprocesses the traffic information, and applies a trained Machine Learning or Deep Learning model to classify traffic behavior into categories such as Normal, DDoS, or other attack types.
+                                    </div>
+                                </div>
+                            </div>
+        
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingThree">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                        Is this system suitable for detection?
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        Yes — the prediction system is designed for near traffic monitoring and anomaly detection. It continuously processes incoming NetFlow records and raises alerts whenever suspicious or attack-like behavior is identified.
+                                    </div>
+                                </div>
+                            </div>
+        
+                        </div>
+                    </div>
+        
+                </div>
+            </div>
+        </section>
+        
+
+
+        <section class="contact-section section-padding section-bg" id="section_5">
+          <div class="container">
+              <div class="row">
+      
+                  <div class="col-lg-12 col-12 text-center">
+                      <h2 class="mb-5">Get in touch</h2>
+                  </div>
+      
+                  <div class="col-lg-5 col-12 mb-4 mb-lg-0">
+                      <iframe class="google-map"
+                          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3890.794514246879!2d80.2487522750864!3d13.083272013978579!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5265d91ac3a486%3A0x3a1a3cd95528ca06!2sCyber%20Crime%20Police%20Station%2C%20Chennai!5e0!3m2!1sen!2sin!4v1720223100000!5m2!1sen!2sin"
+                          width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"
+                          referrerpolicy="no-referrer-when-downgrade"></iframe>
+                  </div>
+      
+                  <div class="col-lg-3 col-md-6 col-12 mb-3 mb-lg- mb-md-0 ms-auto">
+                      <h4 class="mb-3">Chennai Cyber Police Station</h4>
+      
+                      <p>Cyber Crime Cell, Vepery, Chennai, Tamil Nadu, India</p>
+      
+                      <hr>
+      
+                      <p class="d-flex align-items-center mb-1">
+                          <span class="me-2">Phone</span>
+                          <a href="tel: 044-23452345" class="site-footer-link">
+                              044-23452345
+                          </a>
+                      </p>
+      
+                      <p class="d-flex align-items-center">
+                          <span class="me-2">Email</span>
+                          <a href="mailto:cybercrimechennai@tnpolice.gov.in" class="site-footer-link">
+                              cybercrimechennai@police.gov.in
+                          </a>
+                      </p>
+                  </div>
+      
+                  <div class="col-lg-3 col-md-6 col-12 mx-auto">
+                      <h4 class="mb-3">Head Office</h4>
+      
+                      <p>Bay St &amp;, Larkin St, San Francisco, CA 94109, United States</p>
+      
+                      <hr>
+      
+                      <p class="d-flex align-items-center mb-1">
+                          <span class="me-2">Phone</span>
+                          <a href="tel: 305-240-9671" class="site-footer-link">
+                              305-240-9671
+                          </a>
+                      </p>
+      
+                      <p class="d-flex align-items-center">
+                          <span class="me-2">Email</span>
+                          <a href="mailto:info@company.com" class="site-footer-link">
+                              info@company.com
+                          </a>
+                      </p>
+                  </div>
+                  {% endif %}
+              </div>
+          </div>
+      </section>
+      
+
+        <!-- JAVASCRIPT FILES -->
+        <script src="/static/js/jquery.min.js"></script>
+        <script src="/static/js/bootstrap.bundle.min.js"></script>
+        <script src="/static/js/jquery.sticky.js"></script>
+        <script src="/static/js/click-scroll.js"></script>
+        <script src="/static/js/custom.js"></script>
+
+    </body>
+</html>
